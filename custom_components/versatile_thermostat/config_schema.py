@@ -568,5 +568,8 @@ STEP_AUTO_TPI_CONFIGURATION_SCHEMA = vol.Schema(
     {
         vol.Optional(CONF_AUTO_TPI_HEATER_HEATING_TIME, default=5): cv.positive_int,
         vol.Optional(CONF_AUTO_TPI_CONTINUOUS_KEXT, default=False): cv.boolean,
+        vol.Optional(CONF_AUTO_TPI_KEXT_START_WEIGHT, default=DEFAULT_AUTO_TPI_KEXT_START_WEIGHT): vol.All(
+            cv.positive_int, vol.Range(min=0, max=MAX_AUTO_TPI_KEXT_WEIGHT)
+        ),
     }
 )

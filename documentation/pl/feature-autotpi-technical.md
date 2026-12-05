@@ -157,10 +157,11 @@ Próbki powyżej nastawy są ignorowane, gdy moc jest bardzo niska (pomieszczeni
 Próbki są łączone za pomocą **średniej ważonej**:
 
 ```
-Kext_new = (Kext × n + Kext_target) / (n + 1)       n = liczba próbek, ograniczona do 50
+Kext_new = (Kext × w + Kext_target) / (w + 1)       w = n + p, ograniczone do 50
+                                                    n = liczba próbek, p = waga początkowego Kext
 ```
 
-Skonfigurowany Kext nie ma wagi: pierwsza próbka go zastępuje, a każda kolejna waży 1/(n+1). Dla stałej wielkości średnia daje najmniej zaszumiony szacunek.
+Kext z początku sesji liczy się jak p próbek (opcja **Waga początkowego Kext**, domyślnie 2), aby pojedyncza próbka pobrana w nietypowych warunkach nie mogła go zastąpić; przy p = 0 pierwsza próbka go zastępuje. Dla stałej wielkości średnia daje najmniej zaszumiony szacunek.
 
 ---
 
@@ -190,6 +191,7 @@ Stała waga pozwala Kext podążać za wielkością, która powoli się zmienia.
 |-----------|-------------|
 | `heater_heating_time` | Czas nagrzewania źródła ciepła (min). Określa `T_cl`. |
 | `auto_tpi_continuous_kext` | Ciągłe uczenie Kext po zakończeniu sesji. |
+| `auto_tpi_kext_start_weight` | Waga początkowego Kext w średniej, w próbkach (od 0 do 50, domyślnie 2). |
 
 ### Stałe wewnętrzne
 

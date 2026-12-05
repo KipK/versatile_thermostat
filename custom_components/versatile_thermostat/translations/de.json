@@ -313,11 +313,13 @@
         "description": "Allgemeine Parameter für das Auto-TPI-Lernen.",
         "data": {
           "heater_heating_time": "Aufheizzeit (min)",
-          "auto_tpi_continuous_kext": "Kontinuierliches Kext-lernen"
+          "auto_tpi_continuous_kext": "Kontinuierliches Kext-lernen",
+          "auto_tpi_kext_start_weight": "Gewicht des Start-Kext"
         },
         "data_description": {
           "heater_heating_time": "Zeit bis zum Erreichen der vollen Leistung (Minuten)\n\n| Typ | Aufheizzeit |\n| :--- | :--- |\n| Elektroheizkörper | 5 Min. |\n| Wasserheizkörper | 15 Min. |\n| Fußbodenheizung | 30 Min. |",
-          "auto_tpi_continuous_kext": "Kontrollkästchen aktivieren, um das kontinuierliche Lernen des externen Koeffizienten (Kext) außerhalb von AutoTPI-Sitzungen zu ermöglichen."
+          "auto_tpi_continuous_kext": "Kontrollkästchen aktivieren, um das kontinuierliche Lernen des externen Koeffizienten (Kext) außerhalb von AutoTPI-Sitzungen zu ermöglichen.",
+          "auto_tpi_kext_start_weight": "Anzahl der Messungen, die der Kext zu Beginn der Sitzung zählt, damit eine einzelne Messung unter ungewöhnlichen Bedingungen (Sonne, offene Tür) ihn nicht ersetzen kann.\n\n| Wert | Verwendung |\n| :--- | :--- |\n| 0 | Start-Kext unbekannt: die erste Messung ersetzt ihn |\n| 2 | Erstes Lernen (empfohlen) |\n| 10 | Neue Sitzung, um bereits gelernte Koeffizienten zu verfeinern |\n\nÜber 10 dauert die Korrektur eines falschen Start-Kext deutlich länger."
         }
       },
       "sync_device_internal_temp": {
@@ -728,11 +730,13 @@
         "description": "Allgemeine Parameter für das Auto-TPI-Lernen.",
         "data": {
           "heater_heating_time": "Aufheizzeit (min)",
-          "auto_tpi_continuous_kext": "Kontinuierliches Kext-lernen"
+          "auto_tpi_continuous_kext": "Kontinuierliches Kext-lernen",
+          "auto_tpi_kext_start_weight": "Gewicht des Start-Kext"
         },
         "data_description": {
           "heater_heating_time": "Zeit bis zum Erreichen der vollen Leistung (Minuten)\n\n| Typ | Aufheizzeit |\n| :--- | :--- |\n| Elektroheizkörper | 5 Min. |\n| Wasserheizkörper | 15 Min. |\n| Fußbodenheizung | 30 Min. |",
-          "auto_tpi_continuous_kext": "Kontrollkästchen aktivieren, um das kontinuierliche Lernen des externen Koeffizienten (Kext) außerhalb von AutoTPI-Sitzungen zu ermöglichen."
+          "auto_tpi_continuous_kext": "Kontrollkästchen aktivieren, um das kontinuierliche Lernen des externen Koeffizienten (Kext) außerhalb von AutoTPI-Sitzungen zu ermöglichen.",
+          "auto_tpi_kext_start_weight": "Anzahl der Messungen, die der Kext zu Beginn der Sitzung zählt, damit eine einzelne Messung unter ungewöhnlichen Bedingungen (Sonne, offene Tür) ihn nicht ersetzen kann.\n\n| Wert | Verwendung |\n| :--- | :--- |\n| 0 | Start-Kext unbekannt: die erste Messung ersetzt ihn |\n| 2 | Erstes Lernen (empfohlen) |\n| 10 | Neue Sitzung, um bereits gelernte Koeffizienten zu verfeinern |\n\nÜber 10 dauert die Korrektur eines falschen Start-Kext deutlich länger."
         }
       },
       "heating_failure_detection": {

@@ -66,6 +66,7 @@ Beim Aktivieren von Auto TPI stehen folgende Parameter zur Verfügung:
 | :--- | :--- |
 | **Heating Time** | Zeit, die Ihr Heizkörper benötigt, um nach dem Einschalten die volle Leistung zu erreichen. Sie legt die Zielgeschwindigkeit der Regelung fest: Je träger der Heizkörper, desto sanfter wird Kint eingestellt. |
 | **Continuous Kext Learning** | Passt Kext auch nach dem Ende der Sitzung weiter an (siehe unten). |
+| **Gewicht des Start-Kext** | Anzahl der Messungen, die der Kext zu Beginn der Sitzung zählt (Standard 2), damit eine Messung unter ungewöhnlichen Bedingungen (Sonne, offene Tür) ihn nicht ersetzen kann. 0, wenn der Start-Kext unbekannt ist, 2 für ein erstes Lernen, 10 für eine neue Sitzung, die bereits gelernte Koeffizienten verfeinert. |
 
 Richtwerte für die Heizzeit:
 

@@ -157,10 +157,11 @@ Vzorky nad požadovanou hodnotou se ignorují při velmi nízkém výkonu (míst
 Vzorky se kombinují **váženým průměrem**:
 
 ```
-Kext_new = (Kext × n + Kext_target) / (n + 1)       n = počet vzorků, omezeno na 50
+Kext_new = (Kext × w + Kext_target) / (w + 1)       w = n + p, omezeno na 50
+                                                    n = počet vzorků, p = váha počátečního Kext
 ```
 
-Nakonfigurovaný Kext nemá váhu: první vzorek jej nahradí, pak každý vzorek váží 1/(n+1). Pro pevnou veličinu dává průměr nejméně zašuměný odhad.
+Kext na začátku relace má váhu p vzorků (volba **Váha počátečního Kext**, výchozí 2), aby ho jediný vzorek pořízený za neobvyklých podmínek nemohl nahradit; s p = 0 jej první vzorek nahradí. Pro pevnou veličinu dává průměr nejméně zašuměný odhad.
 
 ---
 
@@ -190,6 +191,7 @@ Pevná váha umožňuje, aby Kext sledoval veličinu, která se pomalu mění. N
 |-----------|-------------|
 | `heater_heating_time` | Doba ohřevu topného tělesa (min). Určuje `T_cl`. |
 | `auto_tpi_continuous_kext` | Průběžné učení Kext po relaci. |
+| `auto_tpi_kext_start_weight` | Váha počátečního Kext v průměru, ve vzorcích (0 až 50, výchozí 2). |
 
 ### Interní konstanty
 

@@ -66,6 +66,7 @@ When enabling Auto TPI, the following parameters are available:
 | :--- | :--- |
 | **Heating Time** | Time required for your heater to reach full power after it is switched on. It sets the target response speed of the regulation: the slower the emitter, the more gently Kint is tuned. |
 | **Continuous Kext Learning** | Keeps adjusting Kext after the end of the session (see below). |
+| **Weight of the starting Kext** | Number of measurements the Kext of the session start counts for (2 by default), so that one measurement taken in unusual conditions (sun, open door) cannot replace it. 0 when the starting Kext is unknown, 2 for a first learning, 10 for a new session that refines coefficients already learned. |
 
 Reference values for the heating time:
 

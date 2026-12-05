@@ -313,11 +313,13 @@
                 "description": "Auto TPI 学習の全般設定です。",
                 "data": {
                     "heater_heating_time": "暖房時間（分）",
-                    "auto_tpi_continuous_kext": "Kext の継続学習"
+                    "auto_tpi_continuous_kext": "Kext の継続学習",
+                    "auto_tpi_kext_start_weight": "開始時Kextの重み"
                 },
                 "data_description": {
                     "heater_heating_time": "ヒーターの電源を入れてから最大電力に到達するまでの時間（分）です。Auto TPI はこの値を使って、調整の目標とする応答速度を決めます。\n\n| タイプ | 暖房時間 |\n| :--- | :--- |\n| 電気ラジエーター | 5 分 |\n| 温水ラジエーター | 15 分 |\n| 床暖房 | 30 分 |",
-                    "auto_tpi_continuous_kext": "AutoTPI のセッション外でも外部係数（Kext）の継続学習を有効にする場合はチェックを入れてください。"
+                    "auto_tpi_continuous_kext": "AutoTPI のセッション外でも外部係数（Kext）の継続学習を有効にする場合はチェックを入れてください。",
+                    "auto_tpi_kext_start_weight": "セッション開始時のKextを何回分の測定として扱うかを指定します。日差しや開いたドアなど、通常と異なる条件で取られた1回の測定でKextが置き換えられないようにします。\n\n| 値 | 用途 |\n| :--- | :--- |\n| 0 | 開始時Kextが不明：最初の測定で置き換えられます |\n| 2 | 初回の学習（推奨） |\n| 10 | 学習済みの係数を微調整する新しいセッション |\n\n10を超えると、誤った開始時Kextの修正に大幅に時間がかかります。"
                 }
             },
             "sync_device_internal_temp": {
@@ -728,11 +730,13 @@
                 "description": "Auto TPI 学習の全般設定です。",
                 "data": {
                     "heater_heating_time": "暖房時間（分）",
-                    "auto_tpi_continuous_kext": "Kext の継続学習"
+                    "auto_tpi_continuous_kext": "Kext の継続学習",
+                    "auto_tpi_kext_start_weight": "開始時Kextの重み"
                 },
                 "data_description": {
                     "heater_heating_time": "ヒーターの電源を入れてから最大電力に到達するまでの時間（分）です。Auto TPI はこの値を使って、調整の目標とする応答速度を決めます。\n\n| タイプ | 暖房時間 |\n| :--- | :--- |\n| 電気ラジエーター | 5 分 |\n| 温水ラジエーター | 15 分 |\n| 床暖房 | 30 分 |",
-                    "auto_tpi_continuous_kext": "AutoTPI のセッション外でも外部係数（Kext）の継続学習を有効にする場合はチェックを入れてください。"
+                    "auto_tpi_continuous_kext": "AutoTPI のセッション外でも外部係数（Kext）の継続学習を有効にする場合はチェックを入れてください。",
+                    "auto_tpi_kext_start_weight": "セッション開始時のKextを何回分の測定として扱うかを指定します。日差しや開いたドアなど、通常と異なる条件で取られた1回の測定でKextが置き換えられないようにします。\n\n| 値 | 用途 |\n| :--- | :--- |\n| 0 | 開始時Kextが不明：最初の測定で置き換えられます |\n| 2 | 初回の学習（推奨） |\n| 10 | 学習済みの係数を微調整する新しいセッション |\n\n10を超えると、誤った開始時Kextの修正に大幅に時間がかかります。"
                 }
             },
             "heating_failure_detection": {

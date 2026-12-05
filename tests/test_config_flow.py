@@ -1946,3 +1946,16 @@ async def test_config_flow_central_boiler_template_validation(hass: HomeAssistan
             "central_boiler",
         )
     assert str(err.value) == CONF_CENTRAL_BOILER_ACTIVATION_SRV
+
+
+def test_auto_tpi_kext_start_weight_option():
+    """The starting Kext weight of Auto TPI defaults to 2 and is bounded to 0..50."""
+    import voluptuous as vol  # pylint: disable=import-outside-toplevel
+    from custom_components.versatile_thermostat.config_schema import STEP_AUTO_TPI_CONFIGURATION_SCHEMA  # pylint: disable=import-outside-toplevel
+    from custom_components.versatile_thermostat.const import CONF_AUTO_TPI_KEXT_START_WEIGHT  # pylint: disable=import-outside-toplevel
+
+    assert STEP_AUTO_TPI_CONFIGURATION_SCHEMA({})[CONF_AUTO_TPI_KEXT_START_WEIGHT] == 2
+    assert STEP_AUTO_TPI_CONFIGURATION_SCHEMA({CONF_AUTO_TPI_KEXT_START_WEIGHT: 0})[CONF_AUTO_TPI_KEXT_START_WEIGHT] == 0
+    assert STEP_AUTO_TPI_CONFIGURATION_SCHEMA({CONF_AUTO_TPI_KEXT_START_WEIGHT: 10})[CONF_AUTO_TPI_KEXT_START_WEIGHT] == 10
+    with pytest.raises(vol.Invalid):
+        STEP_AUTO_TPI_CONFIGURATION_SCHEMA({CONF_AUTO_TPI_KEXT_START_WEIGHT: 51})

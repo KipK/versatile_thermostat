@@ -753,6 +753,52 @@ async def test_written_coefficients_are_reported_to_the_regulation(manager):
     assert applied == [(None, 0.0162), (0.7, 0.02)]
 
 
+def _kext_weight_manager(mock_hass, mock_config_entry, **kwargs) -> AutoTpiManager:
+    """Manager with Kint 0.6 and a starting Kext of 0.01."""
+    return AutoTpiManager(
+        hass=mock_hass,
+        config_entry=mock_config_entry,
+        unique_id="test_kext_weight",
+        name="test_kext_weight",
+        cycle_min=5,
+        coef_int=0.6,
+        coef_ext=0.01,
+        heater_heating_time=10,
+        **kwargs,
+    )
+
+
+def _learn_kext_sample(manager: AutoTpiManager) -> None:
+    """One Kext sample 0.5 below a 19 setpoint and 10 above the outdoor temperature: current Kext + 0.6 * 0.5 / 10."""
+    manager.state.last_order = 19.0
+    manager.state.last_power = 0.5
+    manager._current_target_temp = 19.0
+    assert manager._learn_outdoor(18.5, 9.0)
+
+
+@pytest.mark.parametrize("start_weight, expected_kexts", [(0, [0.04, 0.055]), (2, [0.02, 0.0275])])
+async def test_starting_kext_counts_for_its_weight(mock_hass, mock_store, mock_config_entry, start_weight, expected_kexts):
+    """The Kext of the session start counts for start_weight samples in the weighted average."""
+    manager = _kext_weight_manager(mock_hass, mock_config_entry, kext_start_weight=start_weight)
+    await manager.start_learning(reset_data=True)
+
+    for count, expected in enumerate(expected_kexts, start=1):
+        _learn_kext_sample(manager)
+        assert manager.state.coeff_outdoor_heat == pytest.approx(expected)
+        # The counter keeps counting the samples only (end of session, continuous Kext bootstrap)
+        assert manager.state.coeff_outdoor_autolearn == count
+
+
+async def test_starting_kext_weight_defaults_to_two_samples(mock_hass, mock_store, mock_config_entry):
+    """Without the option, the starting Kext counts for 2 samples."""
+    manager = _kext_weight_manager(mock_hass, mock_config_entry)
+    await manager.start_learning(reset_data=True)
+
+    _learn_kext_sample(manager)
+
+    assert manager.state.coeff_outdoor_heat == pytest.approx(0.02)
+
+
 @pytest.mark.parametrize("learning_active, expected_kext", [(False, 0.034), (True, 0.0162)])
 async def test_load_aligns_stored_coefficients_with_configuration_outside_sessions(mock_hass, mock_store, mock_config_entry, learning_active, expected_kext):
     """Outside a learning session, a coefficient changed in the configuration replaces the stored one."""
@@ -777,7 +823,7 @@ async def test_load_aligns_stored_coefficients_with_configuration_outside_sessio
     assert manager.state.coeff_indoor_heat == pytest.approx(0.6)
 
 
-def _continuous_kext_entry() -> MockConfigEntry:
+def _continuous_kext_entry(**extra_data) -> MockConfigEntry:
     """Switch thermostat with Auto TPI and continuous Kext learning."""
     return MockConfigEntry(
         domain=DOMAIN,
@@ -805,8 +851,17 @@ def _continuous_kext_entry() -> MockConfigEntry:
             CONF_MINIMAL_DEACTIVATION_DELAY: 30,
             CONF_AUTO_TPI_MODE: True,
             "auto_tpi_continuous_kext": True,
+            **extra_data,
         },
     )
+
+
+async def test_starting_kext_weight_comes_from_the_configuration(hass: HomeAssistant, skip_hass_states_is_state):
+    """The Auto TPI manager receives the starting Kext weight of the configuration."""
+    entry = _continuous_kext_entry(auto_tpi_kext_start_weight=10)
+    entity: ThermostatProp = await create_thermostat(hass, entry, "climate.autotpilive")
+
+    assert entity._algo_handler._auto_tpi_manager._kext_start_weight == 10
 
 
 async def test_continuous_kext_is_applied_to_the_regulation(hass: HomeAssistant, skip_hass_states_is_state):

@@ -313,11 +313,13 @@
         "description": "Configuración general del aprendizaje de Auto TPI.",
         "data": {
           "heater_heating_time": "Tiempo de calentamiento (minutos)",
-          "auto_tpi_continuous_kext": "Aprendizaje continuo de Kext"
+          "auto_tpi_continuous_kext": "Aprendizaje continuo de Kext",
+          "auto_tpi_kext_start_weight": "Peso del Kext inicial"
         },
         "data_description": {
           "heater_heating_time": "Tiempo hasta alcanzar la potencia máxima (minutos)\n\n| Tipo | Tiempo de calentamiento |\n| :--- | :--- |\n| Radiador eléctrico | 5 min |\n| Radiador de agua | 15 min |\n| Suelo radiante | 30 min |",
-          "auto_tpi_continuous_kext": "Marca esta opción para permitir el aprendizaje continuo del coeficiente exterior (Kext) fuera de las sesiones de Auto TPI."
+          "auto_tpi_continuous_kext": "Marca esta opción para permitir el aprendizaje continuo del coeficiente exterior (Kext) fuera de las sesiones de Auto TPI.",
+          "auto_tpi_kext_start_weight": "Número de medidas que vale el Kext del inicio de la sesión, para que una sola medida tomada en condiciones inusuales (sol, puerta abierta) no pueda sustituirlo.\n\n| Valor | Uso |\n| :--- | :--- |\n| 0 | Kext inicial desconocido: la primera medida lo sustituye |\n| 2 | Primer aprendizaje (recomendado) |\n| 10 | Nueva sesión para afinar coeficientes ya aprendidos |\n\nPor encima de 10, un Kext inicial erróneo tarda mucho más en corregirse."
         }
       },
       "sync_device_internal_temp": {
@@ -728,11 +730,13 @@
         "description": "Configuración general del aprendizaje de Auto TPI.",
         "data": {
           "heater_heating_time": "Tiempo de calentamiento (minutos)",
-          "auto_tpi_continuous_kext": "Aprendizaje continuo de Kext"
+          "auto_tpi_continuous_kext": "Aprendizaje continuo de Kext",
+          "auto_tpi_kext_start_weight": "Peso del Kext inicial"
         },
         "data_description": {
           "heater_heating_time": "Tiempo hasta alcanzar la potencia máxima (minutos)\n\n| Tipo | Tiempo de calentamiento |\n| :--- | :--- |\n| Radiador eléctrico | 5 min |\n| Radiador de agua | 15 min |\n| Suelo radiante | 30 min |",
-          "auto_tpi_continuous_kext": "Marca esta opción para permitir el aprendizaje continuo del coeficiente exterior (Kext) fuera de las sesiones de Auto TPI."
+          "auto_tpi_continuous_kext": "Marca esta opción para permitir el aprendizaje continuo del coeficiente exterior (Kext) fuera de las sesiones de Auto TPI.",
+          "auto_tpi_kext_start_weight": "Número de medidas que vale el Kext del inicio de la sesión, para que una sola medida tomada en condiciones inusuales (sol, puerta abierta) no pueda sustituirlo.\n\n| Valor | Uso |\n| :--- | :--- |\n| 0 | Kext inicial desconocido: la primera medida lo sustituye |\n| 2 | Primer aprendizaje (recomendado) |\n| 10 | Nueva sesión para afinar coeficientes ya aprendidos |\n\nPor encima de 10, un Kext inicial erróneo tarda mucho más en corregirse."
         }
       },
       "heating_failure_detection": {

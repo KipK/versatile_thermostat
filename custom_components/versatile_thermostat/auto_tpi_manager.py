@@ -25,6 +25,8 @@ from .const import (
     DOMAIN,
     CONF_TPI_COEF_INT,
     CONF_TPI_COEF_EXT,
+    DEFAULT_AUTO_TPI_KEXT_START_WEIGHT,
+    MAX_AUTO_TPI_KEXT_WEIGHT,
 )
 from .vtherm_central_api import async_update_entry_without_reload
 
@@ -159,6 +161,7 @@ class AutoTpiManager:
         coef_ext: float = 0.04,
         heater_heating_time: int = 5,
         continuous_kext: bool = False,
+        kext_start_weight: int = DEFAULT_AUTO_TPI_KEXT_START_WEIGHT,
     ):
         self._hass = hass
         self._name = name
@@ -172,6 +175,8 @@ class AutoTpiManager:
 
         self._continuous_kext = continuous_kext
         self._continuous_kext_alpha = CONTINUOUS_KEXT_ALPHA
+        # Number of Kext samples the Kext of the session start counts for in the weighted average
+        self._kext_start_weight = kext_start_weight
 
         self._temp_unit = self._hass.config.units.temperature_unit
         self._unit_factor = 1.8 if self._temp_unit == UnitOfTemperature.FAHRENHEIT else 1.0
@@ -1154,9 +1159,10 @@ class AutoTpiManager:
         count = self.state.coeff_outdoor_cool_autolearn if is_cool else self.state.coeff_outdoor_autolearn
         old_coeff = current_outdoor
 
-        # Weighted average: the configured Kext has no weight (the Kext counter starts at 0),
-        # then each sample weighs 1 / (count + 1), with the count capped at 50.
-        weight_old = min(count, 50)
+        # Weighted average: the Kext of the session start counts for _kext_start_weight samples,
+        # so that a single sample taken in unusual conditions cannot replace it; with a weight of
+        # 0 the first sample replaces it. The weight of the current value is capped.
+        weight_old = min(count + self._kext_start_weight, MAX_AUTO_TPI_KEXT_WEIGHT)
         avg_coeff = ((old_coeff * weight_old) + coeff_new) / (weight_old + 1)
         _LOGGER.debug("%s - Auto TPI: Outdoor Weighted Average: old=%.3f (weight=%d, real_count=%d), new=%.3f, result=%.3f", self._name, old_coeff, weight_old, count, coeff_new, avg_coeff)
 

@@ -142,6 +142,7 @@ class TPIHandler:
         # Initialize Auto TPI Manager from config
         heater_heating_time = entry.get(CONF_AUTO_TPI_HEATER_HEATING_TIME, 5)
         continuous_kext = entry.get(CONF_AUTO_TPI_CONTINUOUS_KEXT, False)
+        kext_start_weight = entry.get(CONF_AUTO_TPI_KEXT_START_WEIGHT, DEFAULT_AUTO_TPI_KEXT_START_WEIGHT)
 
         _LOGGER.info("%s - DEBUG: TPI coefficients from entry_infos: int=%.3f, ext=%.3f",
                      t, t.tpi_coef_int, t.tpi_coef_ext)
@@ -156,6 +157,7 @@ class TPIHandler:
             coef_ext=t.tpi_coef_ext,
             heater_heating_time=heater_heating_time,
             continuous_kext=continuous_kext,
+            kext_start_weight=kext_start_weight,
         )
         self._auto_tpi_manager.set_is_vtherm_stopping_callback(lambda: t.is_removed)
         self._auto_tpi_manager.set_coefficients_written_callback(self._apply_written_coefficients)

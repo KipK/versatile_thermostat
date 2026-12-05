@@ -35,7 +35,7 @@ Ces formules servent de référence aux tests de simulation ; elles ne sont pas 
     *   Envoie la notification de fin d'apprentissage.
 
 2.  **`TPIHandler`** (`prop_handler_tpi.py`) :
-    *   Instancie le manager avec `heater_heating_time` et `auto_tpi_continuous_kext`.
+    *   Instancie le manager avec `heater_heating_time`, `auto_tpi_continuous_kext` et `auto_tpi_kext_start_weight`.
     *   À chaque `control_heating`, appelle `manager.update(...)` (températures, consigne, mode, délestage, chaudière centrale, défaut de chauffe) puis `manager.calculate()`. Pendant une session, les coefficients courants sont poussés dans `TpiAlgorithm` ; s'ils ont changé, la demande est recalculée avant d'être transmise au `CycleScheduler`.
     *   Enregistre `on_cycle_started` / `on_cycle_completed` comme callbacks du `CycleScheduler` (`on_scheduler_ready`). La puissance réellement appliquée (`e_eff`) est passée en fin de cycle.
     *   Au chargement (`async_added_to_hass`), si une session est active, les coefficients restaurés sont appliqués au thermostat et à `TpiAlgorithm`.
@@ -97,7 +97,7 @@ Kint est appris sur des fenêtres de plusieurs cycles, car sur un cycle de 5 min
 *   Conditions : T_ext du bon côté de la consigne, |écart| > 0,05 et ≤ `KEXT_LEARNING_MAX_GAP` (1 °C), sauf dépassement avec puissance ≥ 10 %.
 *   Exclusions : dépassement avec puissance < 1 % (`anomalous_overheating`), retour naturel vers la consigne avec puissance < 10 % (`cooling_down_naturally` / `warming_up_naturally`).
 *   Cible : `Kext + Kint · (écart_int / écart_ext)`, limitée à 1,2.
-*   Lissage : moyenne pondérée `(Kext · n + cible) / (n + 1)`, `n` = nombre d'échantillons plafonné à 50. Le Kext configuré n'a pas de poids (`n` démarre à 0).
+*   Lissage : moyenne pondérée `(Kext · w + cible) / (w + 1)`, `w = min(n + p, 50)`, `n` = nombre d'échantillons (démarre à 0), `p` = poids du Kext de départ (`auto_tpi_kext_start_weight`, 2 par défaut). Avec `p = 0`, le premier échantillon remplace le Kext de départ. Le compteur `n` seul sert à la fin de session et à l'amorçage du Kext continu.
 
 ### D. Kext Continu (`_learn_kext_continuous`)
 *   Hors session, si `auto_tpi_continuous_kext` est activé et qu'au moins un échantillon Kext existe.
@@ -140,7 +140,7 @@ Kint est appris sur des fenêtres de plusieurs cycles, car sur un cycle de 5 min
 
 ## 8. Configuration
 
-*   Étape `auto_tpi_configuration` : `heater_heating_time`, `auto_tpi_continuous_kext`.
+*   Étape `auto_tpi_configuration` : `heater_heating_time`, `auto_tpi_continuous_kext`, `auto_tpi_kext_start_weight` (0 à 50, 2 par défaut).
 *   Migration 2.4 → 2.5 : suppression des clés `OBSOLETE_AUTO_TPI_KEYS` (`const.py`).
 *   Service `set_auto_tpi_mode` : `auto_tpi_mode`, `reinitialise`.
 

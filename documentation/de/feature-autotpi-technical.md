@@ -157,10 +157,11 @@ Proben über dem Sollwert werden bei sehr niedriger Leistung ignoriert (der Raum
 Die Proben werden mit einem **gewichteten Mittelwert** kombiniert:
 
 ```
-Kext_new = (Kext × n + Kext_target) / (n + 1)       n = Anzahl der Proben, begrenzt auf 50
+Kext_new = (Kext × w + Kext_target) / (w + 1)       w = n + p, begrenzt auf 50
+                                                    n = Anzahl der Proben, p = Gewicht des Start-Kext
 ```
 
-Der konfigurierte Kext hat kein Gewicht: Die erste Probe ersetzt ihn, dann zählt jede Probe mit 1/(n+1). Für eine feste Größe liefert der Mittelwert die am wenigsten verrauschte Schätzung.
+Der Kext zu Beginn der Sitzung zählt wie p Proben (Option **Gewicht des Start-Kext**, Standard 2), damit eine einzelne Probe unter ungewöhnlichen Bedingungen ihn nicht ersetzen kann; mit p = 0 ersetzt ihn die erste Probe. Für eine feste Größe liefert der Mittelwert die am wenigsten verrauschte Schätzung.
 
 ---
 
@@ -190,6 +191,7 @@ Ein fester Gewichtungsfaktor lässt Kext einer langsam driftenden Größe folgen
 |-----------|-------------|
 | `heater_heating_time` | Heizzeit des Heizkörpers (Min.). Legt `T_cl` fest. |
 | `auto_tpi_continuous_kext` | Kontinuierliches Kext-Lernen nach der Sitzung. |
+| `auto_tpi_kext_start_weight` | Gewicht des Start-Kext im Mittelwert, in Proben (0 bis 50, Standard 2). |
 
 ### Interne Konstanten
 

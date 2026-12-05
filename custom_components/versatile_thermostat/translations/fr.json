@@ -314,11 +314,13 @@
         "description": "Paramètres généraux de l'apprentissage Auto TPI.",
         "data": {
           "heater_heating_time": "Temps de chauffe (min)",
-          "auto_tpi_continuous_kext": "Apprentissage continu de Kext"
+          "auto_tpi_continuous_kext": "Apprentissage continu de Kext",
+          "auto_tpi_kext_start_weight": "Poids du Kext de départ"
         },
         "data_description": {
           "heater_heating_time": "Temps nécessaire au radiateur pour atteindre sa pleine puissance après l'allumage (minutes). L'Auto TPI s'en sert pour fixer la vitesse de réponse visée par la régulation.\n\n| Type | Temps de chauffe |\n| :--- | :--- |\n| Radiateur électrique | 5mn |\n| Radiateur à eau | 15mn |\n| Chauffage par le sol | 30mn |",
-          "auto_tpi_continuous_kext": "Cochez pour activer l'ajustement continu du coefficient extérieur (Kext) hors session AutoTPI."
+          "auto_tpi_continuous_kext": "Cochez pour activer l'ajustement continu du coefficient extérieur (Kext) hors session AutoTPI.",
+          "auto_tpi_kext_start_weight": "Nombre de mesures que vaut le Kext du début de session, pour qu'une mesure isolée prise dans des conditions inhabituelles (soleil, porte ouverte) ne puisse pas le remplacer.\n\n| Valeur | Usage |\n| :--- | :--- |\n| 0 | Kext de départ inconnu : la première mesure le remplace |\n| 2 | Premier apprentissage (recommandé) |\n| 10 | Nouvelle session pour affiner des coefficients déjà appris |\n\nAu-delà de 10, un Kext de départ faux met beaucoup plus de temps à être corrigé."
         }
       },
       "sync_device_internal_temp": {
@@ -706,11 +708,13 @@
         "description": "Paramètres généraux de l'apprentissage Auto TPI.",
         "data": {
           "heater_heating_time": "Temps de chauffe (min)",
-          "auto_tpi_continuous_kext": "Apprentissage continu de Kext"
+          "auto_tpi_continuous_kext": "Apprentissage continu de Kext",
+          "auto_tpi_kext_start_weight": "Poids du Kext de départ"
         },
         "data_description": {
           "heater_heating_time": "Temps nécessaire au radiateur pour atteindre sa pleine puissance après l'allumage (minutes). L'Auto TPI s'en sert pour fixer la vitesse de réponse visée par la régulation.\n\n| Type | Temps de chauffe |\n| :--- | :--- |\n| Radiateur électrique | 5mn |\n| Radiateur à eau | 15mn |\n| Chauffage par le sol | 30mn |",
-          "auto_tpi_continuous_kext": "Cochez pour activer l'ajustement continu du coefficient extérieur (Kext) hors session AutoTPI."
+          "auto_tpi_continuous_kext": "Cochez pour activer l'ajustement continu du coefficient extérieur (Kext) hors session AutoTPI.",
+          "auto_tpi_kext_start_weight": "Nombre de mesures que vaut le Kext du début de session, pour qu'une mesure isolée prise dans des conditions inhabituelles (soleil, porte ouverte) ne puisse pas le remplacer.\n\n| Valeur | Usage |\n| :--- | :--- |\n| 0 | Kext de départ inconnu : la première mesure le remplace |\n| 2 | Premier apprentissage (recommandé) |\n| 10 | Nouvelle session pour affiner des coefficients déjà appris |\n\nAu-delà de 10, un Kext de départ faux met beaucoup plus de temps à être corrigé."
         }
       },
       "sync_device_internal_temp": {

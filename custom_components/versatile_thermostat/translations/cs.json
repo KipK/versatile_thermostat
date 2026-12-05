@@ -359,11 +359,13 @@
                 "description": "Obecná nastavení pro automatické učení TPI.",
                 "data": {
                     "heater_heating_time": "Doba ohřevu (min)",
-                    "auto_tpi_continuous_kext": "Průběžné učení Kext"
+                    "auto_tpi_continuous_kext": "Průběžné učení Kext",
+                    "auto_tpi_kext_start_weight": "Váha počátečního Kext"
                 },
                 "data_description": {
                     "heater_heating_time": "Čas k dosažení plného výkonu (minuty)\n\n| Typ | Doba ohřevu |\n| :--- | :--- |\n| Elektrický radiátor | 5 min |\n| Vodní radiátor | 15 minut |\n| Podlahové vytápění | 30 min |",
-                    "auto_tpi_continuous_kext": "Zaškrtnutím povolíte průběžné učení externího koeficientu (Kext) mimo relace AutoTPI."
+                    "auto_tpi_continuous_kext": "Zaškrtnutím povolíte průběžné učení externího koeficientu (Kext) mimo relace AutoTPI.",
+                    "auto_tpi_kext_start_weight": "Počet měření, kterým odpovídá Kext na začátku relace, aby ho jediné měření pořízené za neobvyklých podmínek (slunce, otevřené dveře) nemohlo nahradit.\n\n| Hodnota | Použití |\n| :--- | :--- |\n| 0 | Počáteční Kext neznámý: první měření ho nahradí |\n| 2 | První učení (doporučeno) |\n| 10 | Nová relace pro zpřesnění již naučených koeficientů |\n\nNad 10 trvá oprava chybného počátečního Kext mnohem déle."
                 }
             },
             "auto_start_stop": {
@@ -750,11 +752,13 @@
                 "description": "Obecná nastavení pro automatické učení TPI.",
                 "data": {
                     "heater_heating_time": "Doba ohřevu (min)",
-                    "auto_tpi_continuous_kext": "Průběžné učení Kext"
+                    "auto_tpi_continuous_kext": "Průběžné učení Kext",
+                    "auto_tpi_kext_start_weight": "Váha počátečního Kext"
                 },
                 "data_description": {
                     "heater_heating_time": "Čas k dosažení plného výkonu (minuty)\n\n| Typ | Doba ohřevu |\n| :--- | :--- |\n| Elektrický radiátor | 5 min |\n| Vodní radiátor | 15 minut |\n| Podlahové vytápění | 30 min |",
-                    "auto_tpi_continuous_kext": "Zaškrtnutím povolíte průběžné učení externího koeficientu (Kext) mimo relace AutoTPI."
+                    "auto_tpi_continuous_kext": "Zaškrtnutím povolíte průběžné učení externího koeficientu (Kext) mimo relace AutoTPI.",
+                    "auto_tpi_kext_start_weight": "Počet měření, kterým odpovídá Kext na začátku relace, aby ho jediné měření pořízené za neobvyklých podmínek (slunce, otevřené dveře) nemohlo nahradit.\n\n| Hodnota | Použití |\n| :--- | :--- |\n| 0 | Počáteční Kext neznámý: první měření ho nahradí |\n| 2 | První učení (doporučeno) |\n| 10 | Nová relace pro zpřesnění již naučených koeficientů |\n\nNad 10 trvá oprava chybného počátečního Kext mnohem déle."
                 }
             },
             "auto_start_stop": {

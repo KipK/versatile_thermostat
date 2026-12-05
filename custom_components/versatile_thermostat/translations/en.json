@@ -313,11 +313,13 @@
                 "description": "General settings for Auto TPI learning.",
                 "data": {
                     "heater_heating_time": "Heating time (min)",
-                    "auto_tpi_continuous_kext": "Continuous Kext Learning"
+                    "auto_tpi_continuous_kext": "Continuous Kext Learning",
+                    "auto_tpi_kext_start_weight": "Weight of the starting Kext"
                 },
                 "data_description": {
                     "heater_heating_time": "Time for the heater to reach full power after it is switched on (minutes). Auto TPI uses it to set the target response speed of the regulation.\n\n| Type | Heating time |\n| :--- | :--- |\n| Electric radiator | 5mn |\n| Water radiator | 15mn |\n| Underfloor heating | 30mn |",
-                    "auto_tpi_continuous_kext": "Check to enable continuous learning of the external coefficient (Kext) outside of AutoTPI sessions."
+                    "auto_tpi_continuous_kext": "Check to enable continuous learning of the external coefficient (Kext) outside of AutoTPI sessions.",
+                    "auto_tpi_kext_start_weight": "Number of measurements the Kext of the session start counts for, so that a single measurement taken in unusual conditions (sun, open door) cannot replace it.\n\n| Value | Use |\n| :--- | :--- |\n| 0 | Unknown starting Kext: the first measurement replaces it |\n| 2 | First learning (recommended) |\n| 10 | New session to refine coefficients already learned |\n\nAbove 10, a wrong starting Kext takes much longer to correct."
                 }
             },
             "sync_device_internal_temp": {
@@ -728,11 +730,13 @@
                 "description": "General settings for Auto TPI learning.",
                 "data": {
                     "heater_heating_time": "Heating time (min)",
-                    "auto_tpi_continuous_kext": "Continuous Kext Learning"
+                    "auto_tpi_continuous_kext": "Continuous Kext Learning",
+                    "auto_tpi_kext_start_weight": "Weight of the starting Kext"
                 },
                 "data_description": {
                     "heater_heating_time": "Time for the heater to reach full power after it is switched on (minutes). Auto TPI uses it to set the target response speed of the regulation.\n\n| Type | Heating time |\n| :--- | :--- |\n| Electric radiator | 5mn |\n| Water radiator | 15mn |\n| Underfloor heating | 30mn |",
-                    "auto_tpi_continuous_kext": "Check to enable continuous learning of the external coefficient (Kext) outside of AutoTPI sessions."
+                    "auto_tpi_continuous_kext": "Check to enable continuous learning of the external coefficient (Kext) outside of AutoTPI sessions.",
+                    "auto_tpi_kext_start_weight": "Number of measurements the Kext of the session start counts for, so that a single measurement taken in unusual conditions (sun, open door) cannot replace it.\n\n| Value | Use |\n| :--- | :--- |\n| 0 | Unknown starting Kext: the first measurement replaces it |\n| 2 | First learning (recommended) |\n| 10 | New session to refine coefficients already learned |\n\nAbove 10, a wrong starting Kext takes much longer to correct."
                 }
             },
             "heating_failure_detection": {

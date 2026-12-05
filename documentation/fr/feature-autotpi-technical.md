@@ -157,10 +157,11 @@ Les échantillons au-dessus de la consigne sont ignorés lorsque la puissance es
 Les échantillons sont combinés par une **moyenne pondérée** :
 
 ```
-Kext_new = (Kext × n + Kext_target) / (n + 1)       n = number of samples, capped at 50
+Kext_new = (Kext × w + Kext_target) / (w + 1)       w = n + p, plafonné à 50
+                                                    n = nombre d'échantillons, p = poids du Kext de départ
 ```
 
-Le Kext configuré n'a pas de poids : le premier échantillon le remplace, puis chaque échantillon pèse 1/(n+1). Pour une grandeur fixe, la moyenne donne l'estimation la moins bruitée.
+Le Kext du début de session vaut p échantillons (option **Poids du Kext de départ**, 2 par défaut), pour qu'un échantillon isolé pris dans des conditions inhabituelles ne puisse pas le remplacer ; avec p = 0, le premier échantillon le remplace. Pour une grandeur fixe, la moyenne donne l'estimation la moins bruitée.
 
 ---
 
@@ -190,6 +191,7 @@ Un poids fixe permet à Kext de suivre une grandeur qui dérive lentement. La no
 |-----------|-------------|
 | `heater_heating_time` | Temps de chauffe de l'émetteur (min). Fixe `T_cl`. |
 | `auto_tpi_continuous_kext` | Apprentissage continu du Kext après la session. |
+| `auto_tpi_kext_start_weight` | Poids du Kext de départ dans la moyenne, en échantillons (0 à 50, 2 par défaut). |
 
 ### Constantes internes
 

@@ -157,10 +157,11 @@ Samples above the setpoint are ignored when the power is very low (the room is c
 The samples are combined with a **weighted average**:
 
 ```
-Kext_new = (Kext × n + Kext_target) / (n + 1)       n = number of samples, capped at 50
+Kext_new = (Kext × w + Kext_target) / (w + 1)       w = n + p, capped at 50
+                                                    n = number of samples, p = weight of the starting Kext
 ```
 
-The configured Kext has no weight: the first sample replaces it, then each sample weighs 1/(n+1). For a fixed quantity, the average gives the least noisy estimate.
+The Kext of the session start counts for p samples (option **Weight of the starting Kext**, 2 by default), so that a single sample taken in unusual conditions cannot replace it; with p = 0 the first sample replaces it. For a fixed quantity, the average gives the least noisy estimate.
 
 ---
 
@@ -190,6 +191,7 @@ A fixed weight lets Kext follow a quantity that drifts slowly. The new value is 
 |-----------|-------------|
 | `heater_heating_time` | Heating time of the emitter (min). Sets `T_cl`. |
 | `auto_tpi_continuous_kext` | Continuous Kext learning after the session. |
+| `auto_tpi_kext_start_weight` | Weight of the starting Kext in the average, in samples (0 to 50, 2 by default). |
 
 ### Internal Constants
 

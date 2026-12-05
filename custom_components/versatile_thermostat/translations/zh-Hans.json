@@ -312,11 +312,13 @@
                 "description": "自动 TPI 学习的常规设置。",
                 "data": {
                     "heater_heating_time": "加热时间（分钟）",
-                    "auto_tpi_continuous_kext": "持续学习 Kext"
+                    "auto_tpi_continuous_kext": "持续学习 Kext",
+                    "auto_tpi_kext_start_weight": "初始 Kext 权重"
                 },
                 "data_description": {
                     "heater_heating_time": "达到满功率的时间（分钟）\n\n| 类型 | 加热时间 |\n| :--- | :--- |\n| 电暖器 | 5mn |\n| 水暖散热器 | 15mn |\n| 地暖 | 30mn |",
-                    "auto_tpi_continuous_kext": "选中以启用 AutoTPI 会话之外的外部系数 (Kext) 的持续学习。"
+                    "auto_tpi_continuous_kext": "选中以启用 AutoTPI 会话之外的外部系数 (Kext) 的持续学习。",
+                    "auto_tpi_kext_start_weight": "会话开始时的 Kext 相当于多少次测量，使在异常条件下（阳光、门打开）取得的单次测量无法将其替换。\n\n| 值 | 用途 |\n| :--- | :--- |\n| 0 | 初始 Kext 未知：第一次测量将其替换 |\n| 2 | 首次学习（推荐） |\n| 10 | 新会话，用于微调已学习的系数 |\n\n超过 10 时，错误的初始 Kext 需要更长时间才能被纠正。"
                 }
             },
             "sync_device_internal_temp": {
@@ -704,11 +706,13 @@
                 "description": "自动 TPI 学习的常规设置。",
                 "data": {
                     "heater_heating_time": "加热时间（分钟）",
-                    "auto_tpi_continuous_kext": "持续学习 Kext"
+                    "auto_tpi_continuous_kext": "持续学习 Kext",
+                    "auto_tpi_kext_start_weight": "初始 Kext 权重"
                 },
                 "data_description": {
                     "heater_heating_time": "达到满功率的时间（分钟）\n\n| 类型 | 加热时间 |\n| :--- | :--- |\n| 电暖器 | 5mn |\n| 水暖散热器 | 15mn |\n| 地暖 | 30mn |",
-                    "auto_tpi_continuous_kext": "选中以启用 AutoTPI 会话之外的外部系数 (Kext) 的持续学习。"
+                    "auto_tpi_continuous_kext": "选中以启用 AutoTPI 会话之外的外部系数 (Kext) 的持续学习。",
+                    "auto_tpi_kext_start_weight": "会话开始时的 Kext 相当于多少次测量，使在异常条件下（阳光、门打开）取得的单次测量无法将其替换。\n\n| 值 | 用途 |\n| :--- | :--- |\n| 0 | 初始 Kext 未知：第一次测量将其替换 |\n| 2 | 首次学习（推荐） |\n| 10 | 新会话，用于微调已学习的系数 |\n\n超过 10 时，错误的初始 Kext 需要更长时间才能被纠正。"
                 }
             },
             "heating_failure_detection": {

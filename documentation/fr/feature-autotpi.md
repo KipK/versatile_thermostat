@@ -66,6 +66,7 @@ Lors de l'activation de l'Auto TPI, les paramètres suivants sont disponibles :
 | :--- | :--- |
 | **Temps de chauffe** | Temps nécessaire à votre chauffage pour atteindre sa pleine puissance après sa mise en marche. Il fixe la vitesse de réponse visée de la régulation : plus l'émetteur est lent, plus Kint est réglé en douceur. |
 | **Apprentissage continu du Kext** | Continue d'ajuster Kext après la fin de la session (voir ci-dessous). |
+| **Poids du Kext de départ** | Nombre de mesures que vaut le Kext du début de session (2 par défaut), pour qu'une mesure prise dans des conditions inhabituelles (soleil, porte ouverte) ne puisse pas le remplacer. 0 si le Kext de départ est inconnu, 2 pour un premier apprentissage, 10 pour une nouvelle session qui affine des coefficients déjà appris. |
 
 Valeurs de référence pour le temps de chauffe :
 

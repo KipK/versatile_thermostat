@@ -66,6 +66,7 @@ Przy włączaniu Auto TPI dostępne są następujące parametry:
 | :--- | :--- |
 | **Heating Time** | Czas, w którym Twój grzejnik osiąga pełną moc po włączeniu. Określa docelową szybkość reakcji regulacji: im wolniejsze źródło ciepła, tym łagodniej dostrajany jest Kint. |
 | **Continuous Kext Learning** | Dalsze dostosowywanie Kext po zakończeniu sesji (patrz poniżej). |
+| **Waga początkowego Kext** | Liczba pomiarów, którym odpowiada Kext na początku sesji (domyślnie 2), aby pomiar wykonany w nietypowych warunkach (słońce, otwarte drzwi) nie mógł go zastąpić. 0, gdy początkowy Kext jest nieznany, 2 przy pierwszej nauce, 10 przy nowej sesji dopracowującej już wyuczone współczynniki. |
 
 Wartości referencyjne czasu nagrzewania:
 

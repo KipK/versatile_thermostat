@@ -66,6 +66,7 @@ Při zapnutí Auto TPI jsou k dispozici tyto parametry:
 | :--- | :--- |
 | **Heating Time** | Doba, kterou vaše topidlo potřebuje, aby po zapnutí dosáhlo plného výkonu. Určuje cílovou rychlost odezvy regulace: čím pomalejší topné těleso, tím jemněji se Kint vyladí. |
 | **Continuous Kext Learning** | Pokračuje v úpravě Kext i po skončení relace (viz níže). |
+| **Váha počátečního Kext** | Počet měření, kterým odpovídá Kext na začátku relace (výchozí 2), aby ho měření pořízené za neobvyklých podmínek (slunce, otevřené dveře) nemohlo nahradit. 0, pokud počáteční Kext neznáte, 2 pro první učení, 10 pro novou relaci, která zpřesňuje již naučené koeficienty. |
 
 Referenční hodnoty doby ohřevu:
 

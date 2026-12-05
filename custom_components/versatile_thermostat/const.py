@@ -190,6 +190,9 @@ CONF_VALVE_4 = "valve_entity4_id"
 CONF_AUTO_TPI_MODE = "auto_tpi_mode"
 CONF_AUTO_TPI_HEATER_HEATING_TIME = "heater_heating_time"
 CONF_AUTO_TPI_CONTINUOUS_KEXT = "auto_tpi_continuous_kext"
+CONF_AUTO_TPI_KEXT_START_WEIGHT = "auto_tpi_kext_start_weight"
+DEFAULT_AUTO_TPI_KEXT_START_WEIGHT = 2  # Number of Kext samples the starting Kext counts for
+MAX_AUTO_TPI_KEXT_WEIGHT = 50  # Max weight of the current Kext in its weighted average, so also of the starting Kext
 
 # Auto TPI configuration keys that are no longer used (removed by the config entry migration)
 OBSOLETE_AUTO_TPI_KEYS = [
@@ -445,6 +448,7 @@ ALL_CONF = (
         CONF_MAX_CLOSING_DEGREE,
         CONF_OPENING_THRESHOLD_DEGREE,
         CONF_AUTO_TPI_CONTINUOUS_KEXT,
+        CONF_AUTO_TPI_KEXT_START_WEIGHT,
         CONF_SYNC_DEVICE_INTERNAL_TEMP,
         CONF_SYNC_WITH_CALIBRATION,
         CONF_USE_HEATING_FAILURE_DETECTION_FEATURE,
